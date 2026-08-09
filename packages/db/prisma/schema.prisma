@@ -1,0 +1,60 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Denuncia {
+  id             String         @id @default(uuid())
+  categoria      String
+  descripcionIa  String         @map("descripcion_ia")
+  imagenUrl      String         @map("imagen_url")
+  lat            Float
+  lng            Float
+  direccion      String?
+  barrio         String?
+  estado         String         @default("nueva")
+  severidad      String
+  confirmaciones Int            @default(0)
+  duplicadoDeId  String?        @map("duplicado_de_id")
+  contienePersonas Boolean      @default(false) @map("contiene_personas")
+  contienePatente  Boolean      @default(false) @map("contiene_patente")
+  creadoEn       DateTime       @default(now()) @map("creado_en")
+
+  duplicadoDe    Denuncia?  @relation("Duplicados", fields: [duplicadoDeId], references: [id])
+  duplicados     Denuncia[] @relation("Duplicados")
+  votos          Voto[]
+  moderacionLogs ModeracionLog[]
+
+  @@index([categoria, estado, creadoEn])
+  @@index([lat, lng])
+  @@index([barrio])
+  @@map("denuncias")
+}
+
+model Voto {
+  id         String   @id @default(uuid())
+  denunciaId String   @map("denuncia_id")
+  voterHash  String   @map("voter_hash")
+  creadoEn   DateTime @default(now()) @map("creado_en")
+
+  denuncia Denuncia @relation(fields: [denunciaId], references: [id], onDelete: Cascade)
+
+  @@unique([denunciaId, voterHash])
+  @@map("votos")
+}
+
+model ModeracionLog {
+  id         String              @id @default(uuid())
+  denunciaId String?             @map("denuncia_id")
+  payloadIa  String              @map("payload_ia")
+  resultado  String
+  creadoEn   DateTime            @default(now()) @map("creado_en")
+
+  denuncia Denuncia? @relation(fields: [denunciaId], references: [id], onDelete: SetNull)
+
+  @@map("moderacion_log")
+}

@@ -1,0 +1,4 @@
+{
+  "extends": "@tesa/tsconfig/react-library.json",
+  "include": ["."]
+}
