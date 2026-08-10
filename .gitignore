@@ -45,3 +45,8 @@ Thumbs.db
 *.db
 *.db-journal
 
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+

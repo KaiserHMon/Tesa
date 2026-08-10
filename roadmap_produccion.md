@@ -56,10 +56,10 @@ _Responsable de la interfaz móvil (ciudadano) y web (administrador), consistenc
 
 _Responsable de la confiabilidad, prevención de regresiones y automatización de pruebas._
 
-- [ ] **Setup del Entorno de Pruebas:**
-  - Instalar y configurar **Vitest** en el monorepo para tests unitarios.
-  - Instalar y configurar **Playwright** para tests de integración y End-to-End (E2E).
-- [ ] **Pruebas sobre el Pipeline Crítico:**
-  - Escribir tests unitarios para comprobar la lógica de moderación de Gemini.
-  - Escribir tests unitarios para verificar el algoritmo de prioridad del siniestro.
-  - Escribir tests E2E que validen todo el flujo: _Ciudadano reporta -> IA analiza e identifica si es duplicado -> Si no lo es, se publica -> Admin cambia de estado a resuelto_.
+- [x] **Setup del Entorno de Pruebas:**
+  - [x] Instalar y configurar **Vitest** en el monorepo para tests unitarios.
+  - [x] Instalar y configurar **Playwright** para tests de integración y End-to-End (E2E).
+- [x] **Pruebas sobre el Pipeline Crítico:**
+  - [x] Escribir tests unitarios para comprobar la lógica de moderación de Gemini.
+  - [x] Escribir tests unitarios para verificar el algoritmo de prioridad del siniestro.
+  - [x] Escribir tests E2E que validen todo el flujo: _Ciudadano reporta -> IA analiza e identifica si es duplicado -> Si no lo es, se publica -> Admin cambia de estado a resuelto_.
