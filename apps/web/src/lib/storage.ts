@@ -21,6 +21,10 @@ export async function subirImagenDenuncia(
   buffer: Buffer,
   contentType: string,
 ): Promise<string> {
+  if (process.env.USE_MOCK_AI === "true") {
+    return "https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=600&q=80";
+  }
+
   const supabase = getClient();
   const extension = EXTENSION_POR_MIME[contentType] ?? "jpg";
   const path = `denuncias/${randomUUID()}.${extension}`;
